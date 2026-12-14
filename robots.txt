@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://driving-debate.pages.dev/sitemap.xml

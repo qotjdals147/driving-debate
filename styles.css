@@ -1,0 +1,222 @@
+/* 논쟁 카드 — 앱팩 스낵 시리즈 (2026-12 개편: 한 화면 카드 UI) */
+:root{
+  --bg:#F3F4F7; --paper:#FFFFFF; --ink:#1D2433; --sub:#5E6677; --line:#DCDFE6;
+  --accent:#1B4F8A; --accent-ink:#FFFFFF; --accent-soft:#E9F0F9;
+  --side-a:#2F6FB0; --side-a-soft:#E9F1FA;
+  --side-b:#B5642A; --side-b-soft:#FBF0E7;
+  --chip:#ECEEF2; --shadow:0 8px 30px rgba(20,24,40,.07);
+  --radius:18px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151C; --paper:#1B1F29; --ink:#EDEFF4; --sub:#9AA2B1; --line:#2C3240;
+    --accent:#7FB0E8; --accent-ink:#101820; --accent-soft:#152436;
+    --side-a:#7FB6F0; --side-a-soft:#16233A;
+    --side-b:#F0AE7F; --side-b-soft:#3A2A1E;
+    --chip:#252A36; --shadow:0 8px 30px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px;top:12px}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ── 상단 바 ── */
+.topbar{
+  position:sticky; top:0; z-index:30; height:48px;
+  display:flex; align-items:center; gap:8px; padding:0 12px; padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); font-size:13px;
+}
+.topbar .back{
+  display:inline-flex; align-items:center; height:32px; padding:0 11px;
+  border:1.5px solid var(--line); border-radius:999px; text-decoration:none; font-weight:800;
+  background:var(--paper); white-space:nowrap;
+}
+.topbar .brand{font-weight:800; color:var(--sub); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.topbar .help{
+  margin-left:auto; display:inline-flex; align-items:center; height:32px; padding:0 12px;
+  border:1.5px solid var(--accent); border-radius:999px; background:var(--paper); color:var(--accent);
+  font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+}
+.topbar .sibling{
+  display:none; align-items:center; height:32px; padding:0 11px;
+  border:1.5px solid var(--line); border-radius:999px; text-decoration:none; font-weight:700;
+  background:var(--paper); white-space:nowrap; color:var(--sub);
+}
+@media (min-width:480px){ .topbar .sibling{display:inline-flex} }
+
+/* ── 본문 ── */
+.wrap{max-width:460px; margin:0 auto; padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.titlebar{margin:0 0 8px}
+h1{
+  font-family:"Black Han Sans","Gothic A1",sans-serif; font-weight:400;
+  font-size:clamp(1.25rem,5.6vw,1.6rem); line-height:1.15; letter-spacing:-.02em; margin:0 0 2px;
+}
+.lede{color:var(--sub); margin:0; font-size:12px; word-break:keep-all}
+.lede b{color:var(--accent)}
+
+/* 필터 */
+.chips{display:flex; gap:5px; overflow-x:auto; padding:0 0 8px; margin:0 -14px; padding-left:14px; padding-right:14px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; border:1.5px solid var(--line); background:var(--paper); color:var(--sub);
+  padding:5px 11px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+
+/* ── 카드 ── */
+.card{
+  display:flex; flex-direction:column; min-height:0;
+  background:var(--paper); border:1.5px solid var(--line); border-radius:20px; padding:12px;
+  box-shadow:var(--shadow);
+}
+.card-head{display:flex; align-items:center; gap:8px}
+.badge{
+  font-size:11px; font-weight:800; color:var(--accent); background:var(--accent-soft);
+  border-radius:999px; padding:2px 9px; white-space:nowrap;
+}
+.count{font-size:11.5px; font-weight:700; color:var(--sub); margin-left:auto; font-variant-numeric:tabular-nums}
+.icon-btn{
+  border:1.5px solid var(--line); background:var(--bg); color:var(--sub);
+  padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer;
+}
+.bar{height:4px; border-radius:999px; background:var(--chip); overflow:hidden; margin:8px 0 0}
+.bar i{display:block; height:100%; width:2%; border-radius:999px; background:var(--accent); transition:width .2s}
+.q{
+  margin:10px 0 10px; font-size:clamp(1.02rem,4.4vw,1.22rem); font-weight:800; line-height:1.38;
+  letter-spacing:-.02em; word-break:keep-all;
+}
+.sides{display:flex; flex-direction:column; gap:6px; min-height:0}
+.side{
+  position:relative; display:flex; flex-direction:column; gap:4px;
+  padding:9px 11px; border-radius:14px; border:1.5px solid var(--line); background:var(--bg);
+}
+.side[data-side="a"]{border-left:4px solid var(--side-a)}
+.side[data-side="b"]{border-left:4px solid var(--side-b)}
+.side.voted{background:var(--paper)}
+.side-head{display:flex; align-items:center; gap:6px}
+.tag{
+  font-size:11px; font-weight:800; border-radius:999px; padding:1px 8px;
+}
+#sideA .tag{color:var(--side-a); background:var(--side-a-soft)}
+#sideB .tag{color:var(--side-b); background:var(--side-b-soft)}
+.take{margin:0; font-size:12.8px; line-height:1.5; color:var(--ink); word-break:keep-all}
+.vote{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--paper); color:var(--sub);
+  border-radius:999px; padding:3px 10px; font-size:11.5px; font-weight:800;
+}
+#voteA{border-color:var(--side-a); color:var(--side-a)}
+#voteB{border-color:var(--side-b); color:var(--side-b)}
+.vote-ico{font-size:12px; line-height:1}
+.vote .num{font-variant-numeric:tabular-nums}
+.side.voted .vote{background:var(--accent-soft)}
+.vs{display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800;
+  letter-spacing:.08em; color:var(--sub); line-height:1}
+.tip{
+  display:flex; align-items:flex-start; gap:6px; margin-top:8px; padding:7px 10px; border-radius:11px;
+  background:var(--accent-soft); border:1px dashed var(--accent);
+}
+.tip-label{flex:0 0 auto; font-size:10px; font-weight:800; color:var(--accent); padding-top:1px}
+.tip p{margin:0; font-size:12px; color:var(--ink); line-height:1.45; word-break:keep-all}
+.card-foot{display:flex; align-items:center; gap:8px; margin-top:8px}
+.toolbar{display:inline-flex}
+.link-btn{
+  border:1.5px solid var(--line); background:var(--bg); color:var(--sub);
+  padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;
+}
+.save-note{margin-left:auto; font-size:10px; color:var(--sub)}
+
+/* 완주 */
+.done{text-align:center; padding:14px 6px 4px}
+.done-emoji{margin:0; font-size:1.8rem; line-height:1}
+.done-title{margin:4px 0; font-size:1.2rem; font-weight:800}
+.done-desc{margin:0 0 10px; font-size:12.5px; color:var(--sub); word-break:keep-all}
+.big-btn{
+  display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; padding:10px 18px;
+  border:none; border-radius:14px; background:var(--accent); color:var(--accent-ink);
+  font-size:16px; font-weight:800; cursor:pointer;
+}
+
+/* 이동 */
+.navbar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; margin-top:10px}
+.nav-btn{
+  min-height:46px; border-radius:13px; border:1.5px solid var(--line); background:var(--paper);
+  color:var(--ink); font-size:14px; font-weight:800; cursor:pointer;
+}
+.nav-btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.nav-btn:disabled{opacity:.4; cursor:not-allowed}
+.nav-mid{font-size:12px; font-weight:800; color:var(--sub); font-variant-numeric:tabular-nums}
+
+/* ── 광고 ── */
+.ad{
+  position:relative; margin:12px 0 0; padding:8px; min-height:100px;
+  background:var(--paper); border:1.5px dashed var(--line); border-radius:14px; text-align:center;
+}
+.ad-label{position:absolute; top:4px; right:8px; font-size:9px; letter-spacing:.14em; color:var(--sub); opacity:.7}
+
+/* 광고 미충전 시 광고 칸 접힘 */
+.ad ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important}
+.ad.is-empty{display:none !important}
+
+/* ── 접히는 설명 ── */
+.faq,.seo{margin-top:12px; border:1.5px solid var(--line); border-radius:14px; padding:10px 12px; background:var(--paper)}
+.faq > summary,.seo > summary{font-weight:800; font-size:13px; cursor:pointer; color:var(--sub)}
+.faq details{border-top:1px solid var(--line); margin-top:8px; padding-top:8px}
+.faq details summary{font-weight:800; font-size:12.5px; cursor:pointer}
+.faq details p{margin:6px 0 0; font-size:12.5px; color:var(--sub); word-break:keep-all; line-height:1.6}
+.seo h3{font-size:12.5px; font-weight:800; margin:12px 0 4px; color:var(--accent)}
+.seo p,.seo li{font-size:12.5px; color:var(--sub); word-break:keep-all; line-height:1.65}
+.seo p{margin:0 0 8px}
+.seo ol,.seo ul{margin:0 0 8px; padding-left:18px}
+.seo b{color:var(--ink)}
+
+/* ── 게임 방법 시트 ── */
+.sheet{
+  width:min(520px, calc(100vw - 24px)); max-height:82dvh; padding:0; border:1.5px solid var(--line);
+  border-radius:20px; background:var(--paper); color:var(--ink); box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.sheet::backdrop{background:rgba(0,0,0,.45); backdrop-filter:blur(2px)}
+.sheet-head{position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; background:var(--paper); border-bottom:1px solid var(--line); z-index:2}
+.sheet-head h2{margin:0; font-size:15px; font-weight:800}
+.sheet-x{border:1.5px solid var(--line); background:var(--bg); color:var(--sub); width:32px; height:32px;
+  border-radius:50%; font-size:14px; font-weight:800; cursor:pointer}
+.sheet-body{padding:12px 16px 20px; overflow:auto; max-height:calc(82dvh - 58px)}
+.sheet-body h3{font-size:13px; font-weight:800; margin:14px 0 4px; color:var(--accent)}
+.sheet-body p{margin:0 0 8px; font-size:13px; color:var(--sub); word-break:keep-all; line-height:1.65}
+.sheet-body p b{color:var(--ink)}
+.rules{margin:0; padding-left:18px}
+.rules li{font-size:13px; color:var(--sub); margin-bottom:6px; word-break:keep-all; line-height:1.6}
+.rules li b{color:var(--ink)}
+
+/* ── 토스트 ── */
+.toast{
+  position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%);
+  z-index:70; padding:10px 16px; border-radius:999px; max-width:88vw;
+  background:var(--ink); color:var(--bg); font-size:13px; font-weight:800; text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3); word-break:keep-all;
+}
+
+/* ── 바닥글 ── */
+.foot{margin-top:16px; padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--sub)}
+.foot nav{display:flex; flex-wrap:wrap; gap:6px 12px; justify-content:center; margin-bottom:8px}
+.foot a{text-decoration:none; font-weight:700}
+.foot a:hover{color:var(--accent)}
+.foot p{margin:0; line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
